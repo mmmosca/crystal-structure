@@ -22,14 +22,6 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Cache dependencies
-      uses: actions/cache@v4
-      with:
-        path: ${{github.workspace}}/install/deps
-        key: setup-deps-${{ matrix.os }}-${{ hashFiles('dependencies.json') }}
-        restore-keys: |
-          setup-deps-${{ matrix.os }}-${{ hashFiles('dependencies.json') }}
-
     - name: Configure CMake
       run: cmake -B ${{github.workspace}}/build -S . -L -DCMAKE_INSTALL_PREFIX=${{github.workspace}}/install -DBUILD_TESTING=ON -DBUILD_CONFIG=${{env.BUILD_TYPE}}
 
