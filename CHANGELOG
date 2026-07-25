@@ -2,6 +2,8 @@
 
 ### Added
     - Atomic structure and its graph
+### Removed
+    - Unnecessary cache step from CI
 
 ## [0.1.0]
 ### Added
