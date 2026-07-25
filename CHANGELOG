@@ -1,0 +1,8 @@
+# Project changes
+
+## [0.1.0]
+### Added
+    - Crystal::Motif class
+    - Graph functions for molecule discovery
+    - Logging class
+    - Subproject extracted from AMD
