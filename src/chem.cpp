@@ -39,7 +39,7 @@ std::vector<gemmi::Restraints::Bond> getBondsFromBlock(gemmi::cif::Block& block)
 	return bonds;
 }
 
-UndirectedGraph makeUndirectedGraphFromAtomicStructure(gemmi::SmallStructure& crystal_structure, std::vector<gemmi::Restraints::Bond>& bonds, std::map<std::string, int>& mapAtomLabelToIndex) {
+UndirectedGraph makeUndirectedGraphFromAtomicStructure(const gemmi::SmallStructure& crystal_structure, const std::vector<gemmi::Restraints::Bond>& bonds, std::map<std::string, unsigned int>& mapAtomLabelToIndex) {
 	int size = crystal_structure.sites.size();
 	UndirectedGraph g(size);
 	// Atoms in the graph have the same indexing of the original array where points are (crystal_structure.sites[i])
@@ -57,8 +57,8 @@ UndirectedGraph makeUndirectedGraphFromAtomicStructure(gemmi::SmallStructure& cr
 	return g;
 }
 
-std::vector<std::vector<int>> getMoleculesFromUndirectedGraphCompound(UndirectedGraph graph_compound) {
-	std::vector<std::vector<int>> molecules_indexes;
+std::vector<std::vector<unsigned int>> getMoleculesFromUndirectedGraphCompound(const UndirectedGraph& graph_compound) {
+	std::vector<std::vector<unsigned int>> molecules_indexes;
 	AtomVertexVisitor vis;
 	
 	auto indexmap = boost::get(boost::vertex_index, graph_compound);
@@ -75,7 +75,7 @@ std::vector<std::vector<int>> getMoleculesFromUndirectedGraphCompound(Undirected
 	{
 		if (colormap[*it] == boost::default_color_type::white_color) {
 			boost::depth_first_visit(graph_compound, *it, vis, colormap);
-			std::vector<int> mol_indexes = vis.getMoleculeAtomIndexes();
+			std::vector<unsigned int> mol_indexes = vis.getMoleculeAtomIndexes();
 			molecules_indexes.push_back(mol_indexes);
 			vis.clearCurrentMolecule();
 		}

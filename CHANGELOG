@@ -1,5 +1,8 @@
 # Project changes
 
+### Added
+    - Atomic structure and its graph
+
 ## [0.1.0]
 ### Added
     - Crystal::Motif class
