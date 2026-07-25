@@ -47,7 +47,7 @@ using UndirectedGraph = boost::adjacency_list<boost::vecS, boost::vecS,
 
 /**
  * @brief Helper class used for DFS algorithm to discover atom connections.
- * Each recursion of the DFS adds an atom id (int) in the private vector that 
+ * Each recursion of the DFS adds an atom id (unsigned int) in the private vector that 
  * represents a molecule. When the discovery returns for the first time the 
  * vector has been filled up with atoms of that specific molecule.
  *  
@@ -55,9 +55,9 @@ using UndirectedGraph = boost::adjacency_list<boost::vecS, boost::vecS,
 class AtomVertexVisitor : public boost::default_dfs_visitor
 {
 public:
-	AtomVertexVisitor() : current_molecule(new std::vector<int>()) {}
+	AtomVertexVisitor() : current_molecule(new std::vector<unsigned int>()) {}
 
-	void discover_vertex(int v, const UndirectedGraph& g)
+	void discover_vertex(unsigned int v, const UndirectedGraph& g)
 	{
 		current_molecule->push_back(g[v].id);
 		// else keep going with searching
@@ -68,12 +68,12 @@ public:
 		current_molecule->clear();
 	}
 
-	std::vector<int> getMoleculeAtomIndexes() const {
+	std::vector<unsigned int> getMoleculeAtomIndexes() const {
 		return *current_molecule;
 	}
 
 private:
-	boost::shared_ptr<std::vector<int>> current_molecule;
+	boost::shared_ptr<std::vector<unsigned int>> current_molecule;
 };
 
 /**
@@ -94,7 +94,7 @@ std::vector<gemmi::Restraints::Bond> getBondsFromBlock(gemmi::cif::Block& block)
  * 		atom label -> int
  * @return An undirected graph of the crystal structure
  */
-UndirectedGraph makeUndirectedGraphFromAtomicStructure(gemmi::SmallStructure& crystal_structure, std::vector<gemmi::Restraints::Bond>& bonds, std::map<std::string, int>& mapAtomLabelToIndex);
+UndirectedGraph makeUndirectedGraphFromAtomicStructure(const gemmi::SmallStructure& crystal_structure, const std::vector<gemmi::Restraints::Bond>& bonds, std::map<std::string, unsigned int>& mapAtomLabelToIndex);
 
 /**
  * @brief Discovers, through DFS, the molecules in the graph representing the crystal structure.
@@ -103,6 +103,6 @@ UndirectedGraph makeUndirectedGraphFromAtomicStructure(gemmi::SmallStructure& cr
  * @return A collection of indexes for each molecule. Each indexes vector correspond to a molecule.
  * 	Indexes in each vector are the positions in the crystal_structure.sites vector.
  */
-std::vector<std::vector<int>> getMoleculesFromUndirectedGraphCompound(UndirectedGraph graph_compound);
+std::vector<std::vector<unsigned int>> getMoleculesFromUndirectedGraphCompound(const UndirectedGraph& graph_compound);
 
 #endif //_CHEM_H
