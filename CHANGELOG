@@ -2,6 +2,8 @@
 
 ### Added
     - Unit cell reduction algorithm
+### Changed
+    - zlib url in cmake file
 ### Removed
     - Dependency on crystal_lattice for unit cell reduction
 
