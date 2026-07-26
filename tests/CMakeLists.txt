@@ -12,6 +12,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(
     tests
+    test_reduction.cpp
     test_chem.cpp
     test_motif.cpp
 )

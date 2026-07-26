@@ -24,8 +24,8 @@ along with crystal-structure. If not, see <https://www.gnu.org/licenses/>.
 #include <vector>
 #include <gemmi/smcif.hpp>
 #include <crystal_lattice/crystalattice.h>
-#include <crystal_lattice/geom.h>
-#include <crystal_lattice/unitcellreduction.h>
+#include <crystal/geom.h>
+#include <crystal/reduction.h>
 #include <periodic_point_cloud/periodicpointcloud.h>
 #include <crystal/chem.h>
 

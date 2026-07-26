@@ -1,5 +1,10 @@
 # Project changes
 
+### Added
+    - Unit cell reduction algorithm
+### Removed
+    - Dependency on crystal_lattice for unit cell reduction
+
 ## [0.2.0]
 ### Added
     - Atomic structure and its graph

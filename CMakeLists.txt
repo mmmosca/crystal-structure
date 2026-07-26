@@ -153,6 +153,8 @@ else()
 endif()
 
 add_library(crystal_structure
+    src/geom.cpp
+    src/reduction.cpp
     src/chem.cpp
     src/structure.cpp
     src/logging.cpp
