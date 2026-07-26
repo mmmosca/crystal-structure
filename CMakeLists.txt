@@ -58,7 +58,7 @@ set(LibXml2_FOUND TRUE CACHE BOOL "" FORCE)
 set(ZLIB_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}/deps/zlib")
 FetchContent_Declare(
     zlib
-    URL https://zlib.net/fossils/zlib-1.3.2.tar.gz
+    URL https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz
 )
 FetchContent_GetProperties(zlib)
 if(NOT zlib_POPULATED)
@@ -153,6 +153,8 @@ else()
 endif()
 
 add_library(crystal_structure
+    src/geom.cpp
+    src/reduction.cpp
     src/chem.cpp
     src/structure.cpp
     src/logging.cpp
