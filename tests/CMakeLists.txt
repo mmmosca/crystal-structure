@@ -13,6 +13,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(
     tests
     test_reduction.cpp
+    test_lattice.cpp
     test_chem.cpp
     test_motif.cpp
 )
@@ -28,7 +29,6 @@ target_link_libraries(
     PRIVATE
         Eigen3::Eigen
         periodic_point_cloud
-        crystal_lattice
         crystal_structure
         GTest::gtest_main
 )

@@ -8,6 +8,26 @@ cmake --build build --target install --config Release
 ```
 
 ## Usage
+### Periodic point cloud of a lattice
+Set the cell parameters (`length of a`, `length of b`, `length of c`, `alpha`, `beta`, `gamma`)
+```
+Lattice lattice;
+int extension = 3;
+lattice.setCellParameters({10, 10, 10, 90, 90, 90});
+```
+The unit cell can be `Niggli reduced` with
+```
+lattice.updateParametersToReducedMode();
+```
+otherwise call the following
+```
+lattice.updateParametersToOrginalMode();
+```
+Then, extend the lattice points and get the entire point cloud in the following way
+```
+lattice.spanTheLattice(extension);
+std::vector<Eigen::Vector3d> pointcloud = lattice.getPointCloud();
+```
 ### Periodic point cloud of a motif
 Set the cell parameters and add fractional coordinates and chemical info in `Crystal::Motif`.
 The order of `fractionals` below must correspond to the `sites` order.

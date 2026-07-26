@@ -1,11 +1,14 @@
 # Project changes
 
+## [0.3.0]
 ### Added
     - Unit cell reduction algorithm
+    - Crystal::Lattice class merged from crystal_lattice repos
 ### Changed
     - zlib url in cmake file
 ### Removed
     - Dependency on crystal_lattice for unit cell reduction
+    - Dependency on crystal_lattice for Lattice class
 
 ## [0.2.0]
 ### Added
