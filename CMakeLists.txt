@@ -20,7 +20,7 @@ cmake_minimum_required (VERSION 3.16)
 
 project (
     crystal_structure
-    VERSION 0.2.0
+    VERSION 0.3.0
     DESCRIPTION  "Crystal structure manager"
     LANGUAGES CXX
 )
@@ -95,12 +95,6 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(periodic_point_cloud)
 
-FetchContent_Declare(
-    crystal_lattice
-    URL https://github.com/mmmosca/crystal-lattice/archive/refs/tags/0.1.0.tar.gz
-)
-FetchContent_MakeAvailable(crystal_lattice)
-
 list(PREPEND CMAKE_PREFIX_PATH
     "${ZLIB_INSTALL_PREFIX}"
 )
@@ -172,7 +166,6 @@ target_link_libraries(crystal_structure
     PRIVATE
         Eigen3::Eigen
         periodic_point_cloud
-        crystal_lattice
 )
 
 if (BUILD_TESTING)
