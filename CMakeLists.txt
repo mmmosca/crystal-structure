@@ -20,7 +20,7 @@ cmake_minimum_required (VERSION 3.16)
 
 project (
     crystal_structure
-    VERSION 0.2.0
+    VERSION 0.3.0
     DESCRIPTION  "Crystal structure manager"
     LANGUAGES CXX
 )
@@ -58,7 +58,7 @@ set(LibXml2_FOUND TRUE CACHE BOOL "" FORCE)
 set(ZLIB_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}/deps/zlib")
 FetchContent_Declare(
     zlib
-    URL https://zlib.net/fossils/zlib-1.3.2.tar.gz
+    URL https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz
 )
 FetchContent_GetProperties(zlib)
 if(NOT zlib_POPULATED)
@@ -94,12 +94,6 @@ FetchContent_Declare(
     URL https://github.com/mmmosca/periodic-point-cloud/archive/refs/tags/0.1.1.tar.gz
 )
 FetchContent_MakeAvailable(periodic_point_cloud)
-
-FetchContent_Declare(
-    crystal_lattice
-    URL https://github.com/mmmosca/crystal-lattice/archive/refs/tags/0.1.0.tar.gz
-)
-FetchContent_MakeAvailable(crystal_lattice)
 
 list(PREPEND CMAKE_PREFIX_PATH
     "${ZLIB_INSTALL_PREFIX}"
@@ -153,6 +147,8 @@ else()
 endif()
 
 add_library(crystal_structure
+    src/geom.cpp
+    src/reduction.cpp
     src/chem.cpp
     src/structure.cpp
     src/logging.cpp
@@ -170,7 +166,6 @@ target_link_libraries(crystal_structure
     PRIVATE
         Eigen3::Eigen
         periodic_point_cloud
-        crystal_lattice
 )
 
 if (BUILD_TESTING)
