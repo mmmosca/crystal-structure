@@ -116,22 +116,12 @@ namespace Crystal {
 	|********  MOTIF  *********|
 	\**************************/
 
-	void Motif::setCellMotif(std::vector<std::vector<double>> cell_particles) {
-		assert(cell_particles.size() == 3);
-		std::vector<double> v = cell_particles[0];
-		int size = v.size();
-		for (int p_i = 0; p_i < cell_particles.size(); p_i++) {
-			Eigen::Vector3d c{cell_particles[p_i][0],cell_particles[p_i][1], cell_particles[p_i][2]};
-			this->cell_motif.push_back(c);
-		}
+	void Motif::setCellMotif(std::vector<Crystal::Chem::Atom> cell_particles) {
+		assert(cell_particles.size() > 0);
+		this->cell_motif = std::move(cell_particles);
 
 		this->removeatomtype_mask = std::vector<bool>(this->cell_motif.size(), false);
 		this->cell_motif_cart = std::vector<Eigen::Vector3d>(this->cell_motif.size());
-	}
-
-	void Motif::setTypedUnitcellMotif(std::vector<gemmi::SmallStructure::Site> atom_list) {
-		assert(atom_list.size() > 0);
-		this->typed_cell_motif.assign(atom_list.begin(), atom_list.end());
 	}
 
 	std::vector<double> Motif::getCellParameters() {
@@ -155,7 +145,7 @@ namespace Crystal {
 		if (!(this->cell_motif.empty())) {
 			for (int i = 0; i < this->cell_motif.size(); ++i) {
 				// Convert the new fractional coordinates to the Cartesian ones
-				this->cell_motif_cart[i] = axis * this->cell_motif[i];
+				this->cell_motif_cart[i] = axis * this->cell_motif[i].fractionals;
 			}
 		}
 	}
@@ -211,10 +201,10 @@ namespace Crystal {
 			if (!(this->cell_motif.empty())) {
 				for (int i = 0; i < this->cell_motif.size(); ++i) {
 					// fractional -> new fractional -> cartesian
-					Eigen::Vector3d new_c = (this->cell_motif[i].transpose() * reduced_transform).transpose();
+					Eigen::Vector3d new_c = (this->cell_motif[i].fractionals.transpose() * reduced_transform).transpose();
 					// Fix fractional coordinate that go outside the unit cell			
-					processNewFractionalCoordinates(this->cell_motif[i], new_c);
-					this->cell_motif[i] = new_c;
+					processNewFractionalCoordinates(this->cell_motif[i].fractionals, new_c);
+					this->cell_motif[i].fractionals = new_c;
 					// Convert the new fractional coordinates to the Cartesian ones
 					this->cell_motif_cart[i] = fixedX_axis * new_c;
 				}
@@ -349,10 +339,10 @@ namespace Crystal {
 			if (!this->removeatomtype_mask[i]) {
 				for (int j = 0; j < 3; ++j) {
 					if (j == 2) {
-						out_points << this->cell_motif[i][j];
+						out_points << this->cell_motif[i].fractionals[j];
 					}
 					else {
-						out_points << this->cell_motif[i][j] << ",";
+						out_points << this->cell_motif[i].fractionals[j] << ",";
 					}
 				}
 				out_points << std::endl;
