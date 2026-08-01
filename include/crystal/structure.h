@@ -167,15 +167,11 @@ namespace Crystal {
 		 */
 		Eigen::Matrix3d basis_matrix;
 		/**
-		 * @brief Typed Fractional coordinates of the motif.
+		 * @brief Vector of atoms with fractional coordinates and chemical properties.
 		 */
-		std::vector<gemmi::SmallStructure::Site> typed_cell_motif;
+		std::vector<Crystal::Chem::Atom> cell_motif;
 		/**
-		 * @brief Fractional coordinates of the motif.
-		 */
-		std::vector<Eigen::Vector3d> cell_motif;
-		/**
-		 * @brief Cartesian coordinates of the motif.
+		 * @brief Cartesian coordinates of the atoms.
 		 */
 		std::vector<Eigen::Vector3d> cell_motif_cart;	
 
@@ -197,14 +193,8 @@ namespace Crystal {
 		/**
 		 * @brief Assigns the motif points given by cell_particles to the internal data structure.
 		 */
-		void setCellMotif(std::vector<std::vector<double>> cell_particles);
+		void setCellMotif(std::vector<Crystal::Chem::Atom> cell_particles);
 
-		/**
-		 * @brief Sets the list of particles with typed structures.
-		 * @param atom_list: Vector of gemmi::SmallStructure::Site.
-		 */
-		void setTypedUnitcellMotif(std::vector<gemmi::SmallStructure::Site> atom_list);
-		
 		/**
 		 * @brief Updates the unit cell vector components, the fractional and cartesian motif
 		 * to the Niggli's reduced unit cell system.
